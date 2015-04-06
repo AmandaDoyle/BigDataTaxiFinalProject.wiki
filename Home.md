@@ -10,6 +10,8 @@ Monday April 6, 2015
 Data Preprocessing 
 Gave access to the akabd directory to Amanda and Andrea on the NYU CUSP Cluster.  Ran map.py and reduce.py scripts on the all FOIL directories to join the trips and fares data using the key attributes: medallion, hack_license, vendor_id, and pickup_datetime.  For our first TripFareJoin, we are using 4 reducers.  Its been running for 45 mins; waiting to see if it worked properly.  
 
+The mapper and reducer have some built-in data cleaning. We control mapper and reducer and use an inner join to ensure 
+
 Analysis
 We are going to measure the change in taxi drop-offs at a specific intersection from 2010 to 2013.  The drop-offs we will be focusing on are those that take place on Thursday, Friday, and Saturday from 8 pm to 2 am.  This time window was selected because we wanted to capture young professionals going home after a night in the town. :)  We are also assuming that people of limited resources will not take a taxi home.  
 
