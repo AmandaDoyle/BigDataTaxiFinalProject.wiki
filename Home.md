@@ -8,12 +8,18 @@ Plan for Sunday: use map.py, reduce.py files from HW3, Task 1 to join all trip a
 Monday April 6, 2015 
 
 Data Preprocessing 
+
 Gave access to the akabd directory to Amanda and Andrea on the NYU CUSP Cluster.  Ran map.py and reduce.py scripts on the all FOIL directories to join the trips and fares data using the key attributes: medallion, hack_license, vendor_id, and pickup_datetime.  For our first TripFareJoin, we are using 4 reducers.  Its been running for 45 mins; waiting to see if it worked properly.  
 
-The mapper and reducer have some built-in data cleaning. We control mapper and reducer and use an inner join to ensure 
+The mapper and reducer have some built-in data cleaning. We control mapper and reducer and use an inner join to ensure that each record appears in both tables. 
 
 Analysis
-We are going to measure the change in taxi drop-offs at a specific intersection from 2010 to 2013.  The drop-offs we will be focusing on are those that take place on Thursday, Friday, and Saturday from 8 pm to 2 am.  This time window was selected because we wanted to capture young professionals going home after a night in the town. :)  We are also assuming that people of limited resources will not take a taxi home.  
+
+We are going to measure the change in taxi drop-offs at a specific intersection from 2010 to 2013.  
+
+Using a larger regional aggregation (zip code, neighborhood) will remove the geo-spatial granularity. Using intersections still allows for aggregation for analysis but keeps the finer geographic detail. Aggregating intersections also builds in data cleaning--we eliminate records that do not have a pick-up/drop-off or have a pick-up/drop-off on non-existent streets (ie, in the river or in the middle of Central Park).  
+
+The drop-offs we will be focusing on are those that take place on Thursday, Friday, and Saturday from 8 pm to 2 am.  This time window was selected because we wanted to capture young professionals going home after a night in the town. :)  We are also assuming that people of limited resources will not take a taxi home.  
 
 We are also going to look at taxi pick-ups between 7am and 10am during business days and do a similar analysis. 
 
