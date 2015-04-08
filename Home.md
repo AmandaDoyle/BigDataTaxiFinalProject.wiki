@@ -31,3 +31,4 @@ Still need to acquire a csv file with  all the lat/lng for all intersections in 
 April 7
 
 Acquired the center line of all street segments in a shapefile from  https://data.cityofnewyork.us/City-Government/CSCL-PUB-Centerline/exjm-f27b. Parsed the shapefile to pull all lats and longs for every street segment. However, not sure which points are intersections.
+Attempted approaches: tried only first and last points, first points, all points for each street segment list, points that appeared more than once in every point for manhattan streets.
