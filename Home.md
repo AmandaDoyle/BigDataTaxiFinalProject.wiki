@@ -27,3 +27,7 @@ Also, we will try to validate our findings by looking at the change in real esta
 
 Required Data: 
 Still need to acquire a csv file with  all the lat/lng for all intersections in NYC.
+
+April 7
+
+Acquired the center line of all street segments in a shapefile from  https://data.cityofnewyork.us/City-Government/CSCL-PUB-Centerline/exjm-f27b. Parsed the shapefile to pull all lats and longs for every street segment. However, not sure which points are intersections.
