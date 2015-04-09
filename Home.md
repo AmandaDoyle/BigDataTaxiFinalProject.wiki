@@ -32,3 +32,12 @@ April 7
 
 Acquired the center line of all street segments in a shapefile from  https://data.cityofnewyork.us/City-Government/CSCL-PUB-Centerline/exjm-f27b. Parsed the shapefile to pull all lats and longs for every street segment. However, not sure which points are intersections.
 Attempted approaches: tried only first and last points, first points, all points for each street segment list, points that appeared more than once in every point for manhattan streets.
+
+April 9 
+
+Managed to extract the intersections from the NYC street shapefile.  Wrote a script that looked at the start and end point of every linestring (street) and saved it into a dictionary and stored the count across the entire file.  If the exact lat/lng appeared more than once, we assumed that it was an intersection - meaning it is where the start point of one streets meets the end point of another.  
+
+Currently, we have ~62k intersections across all of NYC.  We wrote several scripts to compare results and were off by a small margin.  
+
+We are now writing another map-reduce job that will take the output from our TripFareJoin.output results and append the intersection that is closest to the taxi drop-off.  We will be building out kd-trees for this exercise.  We hope to then explore ways to see the change in drop-offs over time to any specific intersection across neighborhoods.  
+
