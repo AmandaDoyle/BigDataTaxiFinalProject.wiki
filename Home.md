@@ -48,4 +48,5 @@ Will it append the closest intersection regardless of how close the intersection
 Will a radius be implemented so taxi drop-off locations that are in the river do not get assigned an intersection?
 If a radius is assigned what will how will overlap be handled/ what happens if a valid drop-off location falls outside of the radius?
 
-
+Never-mind I figured out how overlaps will not be an issue:
+To relate each taxi trip between 2010 and 2013 to an intersection the nearest intersection to a record’s drop-off location within a defined radius will be appended to each taxi record.  
