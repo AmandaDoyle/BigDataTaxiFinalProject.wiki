@@ -38,6 +38,14 @@ April 9
 Managed to extract the intersections from the NYC street shapefile.  Wrote a script that looked at the start and end point of every linestring (street) and saved it into a dictionary and stored the count across the entire file.  If the exact lat/lng appeared more than once, we assumed that it was an intersection - meaning it is where the start point of one streets meets the end point of another.  
 
 Currently, we have ~62k intersections across all of NYC.  We wrote several scripts to compare results and were off by a small margin.  
+The number of intersections was also validated against spatial analysis done in ArcMap.
+An intersection is defined as the location where two or more start or end vertices of a line intersect.  Using this method of analysis it is possible to exclude "T" intersection where a one road intersects the mid-point of another street.  Additionally, because "Z" or elevation is not taken into consideration false intersections are created where there are flyovers, underpasses, or tunnels; the geometry of the line segments intersect but the in read life there is no intersection in these locations.
 
 We are now writing another map-reduce job that will take the output from our TripFareJoin.output results and append the intersection that is closest to the taxi drop-off.  We will be building out kd-trees for this exercise.  We hope to then explore ways to see the change in drop-offs over time to any specific intersection across neighborhoods.  
+
+Questions about the map-reduce job that will take the output from our TripFareJoin.output results and append the intersection that is closest to the taxi drop-off:
+Will it append the closest intersection regardless of how close the intersection is to the taxi drop-off location?
+Will a radius be implemented so taxi drop-off locations that are in the river do not get assigned an intersection?
+If a radius is assigned what will how will overlap be handled/ what happens if a valid drop-off location falls outside of the radius?
+
 
