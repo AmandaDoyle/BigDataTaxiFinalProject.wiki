@@ -50,3 +50,29 @@ If a radius is assigned what will how will overlap be handled/ what happens if a
 
 Never-mind I figured out how overlaps will not be an issue:
 To relate each taxi trip between 2010 and 2013 to an intersection the nearest intersection to a record’s drop-off location within a defined radius will be appended to each taxi record.  
+
+April 14
+
+Built new mapper/reducer--moved KD tree to mapper instead of reducer. 
+Structured mapper to use yield as opposed to print b/c yield is faster b/c it's a generator.
+(for more info -- http://www.jeffknupp.com/blog/2013/04/07/improve-your-python-yield-and-generators-explained/)
+
+Ran map/reduce jobs to get evening dropoffs per intersection.
+Edited mapper to filter for morning pickups -> ran kd tree on morning pickups, counted number of pickups between 7 and 10am on weekday mornings for each intersection.
+
+April 17
+Exploratory data analysis for morning pickups and evening dropoffs. Put yearly totals for each intersection into pandas df. Dropped any intersection that had 0 trips for any year. Found mean and median, as well as quartiles of data of absolute values.  
+
+Morning Pickups:
+Looking at summary statistics of yearly counts per intersection (absolute values), we saw data was very left-skewed with long right tail--many intersections with fewer than 10 pickups while maximum number of pickups was almost 300,000. We saw a drop in absolute values in 2013 (Uber?).
+We plotted histograms of log-scaled counts to look at distributions. Morning pickups were approximately bimodal Gaussian/normal for 2010 and 2011. Saw a drastic change in distribution in 2012 and 2013. In 2013, data was even more left-skewed. Had many more intersections that had very few pickups.
+Decided that morning pickups may not be the best focus for analysis b/c of drastic change in patterns and will focus on evening pickups and dropoffs. 
+
+Ran map/reduce on evening pickups to get KD Tree and count of pickups per intersection.
+Evening Dropoffs:
+We plotted histograms of log-scaled counts to look at distributions--these were consistent between 2010 and 2013 and fairly normally distributed (slight right tail but we're going to cut off outliers). 
+
+
+
+
+
